@@ -1,5 +1,5 @@
 import type { ComponentType } from "react";
-import { Network, Terminal, Code, Globe, ShieldCheck, Search, Youtube, Lightbulb, Calculator, Users } from "lucide-react";
+import { Network, Terminal, Code, Globe, ShieldCheck, Search, Youtube, Lightbulb, Calculator, Users, KeyRound } from "lucide-react";
 
 export type Resource = {
   label: string;
@@ -272,6 +272,53 @@ print("\\nThank you for using the calculator!")`
         title: "আপনার জন্য চ্যালেঞ্জ",
         description: "আপনি কি প্রোগ্রামটিকে এমনভাবে পরিবর্তন করতে পারেন যাতে সব ছাত্রের রেজাল্ট একটি লিস্ট-এ `append` হয় এবং প্রোগ্রাম শেষে সবার নাম ও গ্রেড একসাথে একটি সারসংক্ষেপ হিসেবে দেখানো যায়?",
         code: `# Hint for list of results\nall_results = []\n# ... inside loop ...\nstudent_info = {'name': name, 'grade': grade}\nall_results.append(student_info)\n\n# ... after loop ...\nprint("--- Summary ---")\nfor student in all_results:\n    print(f"Name: {student['name']}, Grade: {student['grade']}")`
+      }
+    ]
+  },
+  {
+    id: "step-7",
+    title: "প্রজেক্ট: Password Strength Checker",
+    duration: "অনুশীলন",
+    icon: KeyRound,
+    description: "একটি পাসওয়ার্ড কতটা শক্তিশালী, তা নির্ণয় করার একটি টুল তৈরি করা। এর মাধ্যমে আপনি string, loop, condition এবং boolean logic-এর দারুণ অনুশীলন করতে পারবেন।",
+    tasks: [
+      {
+        title: "Password Strength Checker-এর কোড",
+        description: "এই কোডটি ইউজারের কাছ থেকে একটি পাসওয়ার্ড ইনপুট নেবে এবং কিছু শর্তের উপর ভিত্তি করে সেটির শক্তি (Strong, Medium, or Weak) নির্ণয় করবে।",
+        code: `def check_password_strength(password):
+    length_ok = len(password) >= 8
+    has_upper = False
+    has_lower = False
+    has_digit = False
+
+    for ch in password:
+        if ch.isupper():
+            has_upper = True
+        elif ch.islower():
+            has_lower = True
+        elif ch.isdigit():
+            has_digit = True
+
+    if length_ok and has_upper and has_lower and has_digit:
+        return "Strong"
+    elif length_ok and (has_upper or has_lower) and has_digit:
+        return "Medium"
+    else:
+        return "Weak"
+
+
+pwd = input("আপনার পাসওয়ার্ডটি লিখুন: ")
+strength = check_password_strength(pwd)
+print("পাসওয়ার্ডের শক্তি:", strength)`
+      },
+      {
+        title: "এই প্রজেক্টে নতুন কী শিখলেন?",
+        description: "১) **Boolean ভেরিয়েবল ব্যবহার:** `has_upper`, `has_lower`, `has_digit` এর মতো `True/False` ভেরিয়েবল ব্যবহার করে কোনো শর্ত পূরণ হয়েছে কি না, তা ট্র্যাক করা।\n২) **String-এর উপর দিয়ে Loop চালানো:** `for char in password:` ব্যবহার করে একটি স্ট্রিংয়ের প্রতিটি অক্ষরকে আলাদাভাবে পরীক্ষা করা।\n৩) **Built-in String Methods:** `.isupper()`, `.islower()`, `.isdigit()` এর মতো পাইথনের চমৎকার কিছু ফাংশন ব্যবহার করে অক্ষরের ধরন বের করা।\n৪) **Combined Logical Conditions:** `and` এবং `or` ব্যবহার করে একাধিক শর্ত মিলিয়ে চূড়ান্ত সিদ্ধান্ত নেওয়া, যা প্রোগ্রামিং-এর একটি কোর কনসেপ্ট।"
+      },
+      {
+        title: "আপনার জন্য চ্যালেঞ্জ",
+        description: "১) বর্তমান কোডটি রান করে দেখুন। 'password', 'Password123', 'pass123' ইত্যাদি দিয়ে পরীক্ষা করুন।\n২) আরও একটি নতুন শর্ত যোগ করুন: পাসওয়ার্ডে অন্তত একটি স্পেশাল ক্যারেক্টার (`!@#$%^&*`) থাকতে হবে।\n৩) Strength লেভেল আরও একটি বাড়ান: `Very Strong`। যদি সব শর্ত পূরণ করার পাশাপাশি স্পেশাল ক্যারেক্টারও থাকে, তাহলে `Very Strong` দেখাবে।",
+        code: `# Hint for special characters:\nspecial_chars = "!@#$%^&*()"\nhas_special = False\n# ... inside loop ...\nif char in special_chars:\n    has_special = True`
       }
     ]
   }
