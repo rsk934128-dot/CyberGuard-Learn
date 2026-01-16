@@ -477,5 +477,58 @@ else:
         code: `# Hint for writing to a file:\ndef write_logs_to_file(file_path, logs):\n    with open(file_path, 'w') as f:\n        for log in logs:\n            f.write(log + '\\n')\n\n# ... call this function after filtering ...`
       }
     ]
+  },
+  {
+    id: "step-11",
+    title: "প্রজেক্ট: ফাইল থেকে এরর লগ এক্সপোর্ট করা",
+    duration: "অনুশীলন",
+    icon: FileText,
+    description: "আগের প্রজেক্টে আমরা ফাইল থেকে ডেটা পড়া শিখেছি। এখন আমরা শিখব কিভাবে প্রসেস করা ডেটা একটি নতুন ফাইলে সেভ বা এক্সপোর্ট করতে হয়। এটি রিপোর্ট জেনারেট করার একটি প্রাথমিক ধাপ।",
+    tasks: [
+      {
+        title: "ধাপ ১: log.txt ফাইলটি নিশ্চিত করুন",
+        description: "এই প্রজেক্টের জন্যেও আপনার `log.txt` ফাইলটি লাগবে। যদি এটি না থাকে, তবে আগের ধাপ থেকে ফাইলটি তৈরি করে নিন।"
+      },
+      {
+        title: "ধাপ ২: এরর খুঁজে নতুন ফাইলে লেখার কোড",
+        description: "এই কোডটি `log.txt` থেকে 'ERROR' যুক্ত লাইনগুলো খুঁজে বের করে `error_logs.txt` নামে একটি নতুন ফাইলে সেভ করবে।",
+        code: `def filter_and_export_logs(read_path, write_path, keyword):
+    try:
+        with open(read_path, 'r') as reader:
+            lines = reader.readlines()
+        
+        filtered_logs = []
+        for line in lines:
+            if keyword in line:
+                filtered_logs.append(line)
+        
+        if filtered_logs:
+            with open(write_path, 'w') as writer:
+                writer.writelines(filtered_logs)
+            return f"{len(filtered_logs)} error(s) found and saved to '{write_path}'."
+        else:
+            return "No logs with the keyword found."
+
+    except FileNotFoundError:
+        return f"Error: The file '{read_path}' was not found."
+
+# main part
+print("=== Log Export Tool ===")
+result_message = filter_and_export_logs('log.txt', 'error_logs.txt', 'ERROR')
+print(result_message)
+
+# প্রোগ্রামটি রান করার পর আপনার ফোল্ডারে error_logs.txt নামে একটি নতুন ফাইল তৈরি হবে।
+`
+      },
+      {
+        title: "এই প্রজেক্টে নতুন কী শিখলেন?",
+        description: "১) **`open(path, 'w')` দিয়ে ফাইল লেখা:** `'w'` মোড একটি ফাইলকে লেখার জন্য খোলে। যদি ফাইলটি আগে থেকে না থাকে, তবে এটি নতুন করে তৈরি হয়। যদি থাকে, তবে আগের সব কনটেন্ট মুছে নতুন করে লেখা শুরু হয়।\n২) **`writer.writelines(list)`:** এই মেথডটি একটি লিস্টের প্রতিটি আইটেমকে (যা স্ট্রিং হতে হবে) ফাইলে একটার পর একটা লিখে দেয়।\n৩) **রিড-প্রসেস-রাইট সাইকেল:** এটি একটি পূর্ণাঙ্গ ডেটা প্রসেসিং পাইপলাইন। আপনি একটি সোর্স থেকে ডেটা পড়ছেন, সেটিকে প্রসেস (ফিল্টার) করছেন, এবং ফলাফল একটি নতুন ডেস্টিনেশনে (ফাইল) লিখছেন। এটি প্রায় সব ধরনের ডেটা-চালিত অ্যাপ্লিকেশনের ভিত্তি।"
+      },
+      {
+        title: "আপনার জন্য চ্যালেঞ্জ",
+        description: "১) কোডটি রান করে দেখুন `error_logs.txt` ফাইলটি তৈরি হয় কি না এবং তাতে সঠিক কনটেন্ট আছে কি না।\n২) কোডটি এমনভাবে পরিবর্তন করুন যেন এটি 'ERROR' এর পাশাপাশি 'WARNING' গুলোও `warning_logs.txt` নামে আরেকটি ফাইলে সেভ করে। আপনাকে ফাংশনটি দুইবার কল করতে হবে।\n৩) আরও অ্যাডভান্সড: ফাংশনটিকে এমনভাবে মডিফাই করুন যেন এটি আগের কনটেন্ট মুছে না ফেলে নতুন কনটেন্ট যোগ করে। (Hint: `'w'` এর বদলে `'a'` বা 'append' মোড ব্যবহার করতে হবে)।",
+        code: `# Hint for append mode:\nwith open(write_path, 'a') as writer:\n    # ...`
+      }
+    ]
   }
 ];
