@@ -1,5 +1,5 @@
 import type { ComponentType } from "react";
-import { Network, Terminal, Code, Globe, ShieldCheck, Search, Youtube, Lightbulb } from "lucide-react";
+import { Network, Terminal, Code, Globe, ShieldCheck, Search, Youtube, Lightbulb, Calculator } from "lucide-react";
 
 export type Resource = {
   label: string;
@@ -137,6 +137,76 @@ export const roadmapData: Step[] = [
             title: "নৈতিকতা ও আইন মেনে চলা",
             description: "যতই স্কিল বাড়ুক, নিয়ত ঠিক রাখুন। অনুমতি ছাড়া কারো সিস্টেমে প্রবেশ করা থেকে বিরত থাকুন। সাইবার ক্রাইম একটি গুরুতর অপরাধ।",
         }
+    ]
+  },
+  {
+    id: "step-5",
+    title: "প্রজেক্ট: ছোট Result Calculator",
+    duration: "অনুশীলন",
+    icon: Calculator,
+    description: "একটি ছোট কিন্তু কাজে লাগার মতো প্রজেক্ট, যেখানে আপনি input, list, loop, function – সব একসাথে ব্যবহার করবেন।",
+    tasks: [
+      {
+        title: "সম্পূর্ণ কোড",
+        description: "এই কোডটি ৩টা বিষয়ের নাম্বার ইনপুট নেবে, সেগুলোর মোট ও গড় বের করবে, এবং সবশেষে গ্রেডসহ একটি পূর্ণাঙ্গ ফলাফল দেখাবে। নিজে টাইপ করে লেখার চেষ্টা করুন।",
+        code: `def get_grade(average):
+    if average >= 80:
+        return "A+"
+    elif average >= 70:
+        return "A"
+    elif average >= 60:
+        return "A-"
+    elif average >= 33:
+        return "Pass"
+    else:
+        return "Fail"
+
+
+def calculate_result():
+    print("=== Result Calculator ===")
+
+    # 3 ta subject er marks nile
+    bangla = int(input("Bangla number: "))
+    english = int(input("English number: "))
+    math = int(input("Math number: "))
+
+    # list er moddhe rekhe nichi
+    marks = [bangla, english, math]
+
+    # total ber korbo
+    total = 0
+    for m in marks:
+        total = total + m
+
+    # average ber korbo
+    average = total / len(marks)
+
+    # grade ber korbo
+    grade = get_grade(average)
+
+    # output dekhabo
+    print("\\n--- Result ---")
+    print("Bangla:", bangla)
+    print("English:", english)
+    print("Math:", math)
+    print("Total:", total)
+    print("Average:", average)
+    print("Grade:", grade)
+
+
+# program start
+calculate_result()`,
+      },
+      {
+        title: "কী কী শিখলেন এই প্রজেক্টে?",
+        description: "১) **function inside function ব্যবহার:** \`get_grade()\` একটি আলাদা ফাংশন যা \`calculate_result()\` এর ভেতর থেকে কল করা হয়েছে।\n২) **list + loop দিয়ে total বের করা:** \`marks\` লিস্টে নম্বরগুলো রেখে একটি \`for\` লুপের মাধ্যমে মোট নম্বর বের করা হয়েছে।\n৩) **Grade logic if/elif/else দিয়ে:** \`average\` নম্বরের উপর ভিত্তি করে \`if/elif/else\` ব্যবহার করে গ্রেড নির্ণয় করা হয়েছে।"
+      },
+      {
+        title: "এখন কী করবেন? (চ্যালেঞ্জ)",
+        description: "১) এই পুরো কোডটা আপনার কম্পিউটারের IDLE–এ নিজে লিখুন।\n২) কয়েকবার রান করুন – বিভিন্ন নম্বর দিয়ে (একবার fail, একবার pass, একবার A+)।\n৩) তারপর ছোট পরিবর্তন করে দেখুন, যেমন:\n- ৩টার বদলে ৪টা subject (যেমন: ICT) যোগ করুন।\n- Grade scale একটু নিজের মতো চেঞ্জ করুন।\n- শুরুতে নাম ইনপুট নিয়ে শেষে দেখানো:",
+        code: `# নাম যোগ করার জন্য হিন্ট:\nname = input("Student er naam: ")
+# পরে output এ:\nprint("Student:", name)`
+      }
     ]
   }
 ];
