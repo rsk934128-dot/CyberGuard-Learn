@@ -371,5 +371,51 @@ else:
         code: `# Hint for dynamic filter:\ndef filter_logs_by_type(logs, log_type):\n    # ... your code here\n    if line.startswith(log_type):\n        ...\n\n# Hint for extracting usernames:\n# You might need to use .split() method`
       }
     ]
+  },
+  {
+    id: "step-9",
+    title: "প্রজেক্ট: Simple Login System",
+    duration: "অনুশীলন",
+    icon: KeyRound,
+    description: "একটি সিম্পল লগইন সিস্টেমের লজিক তৈরি করা, যেখানে ব্যবহারকারীকে সীমিত সংখ্যকবার চেষ্টা করার সুযোগ দেওয়া হয়। এটি authentication-এর প্রাথমিক ধারণা দেয়।",
+    tasks: [
+      {
+        title: "Simple Login System-এর কোড",
+        description: "এই কোডটিতে একটি নির্দিষ্ট ইউজারনেম ও পাসওয়ার্ড হার্ডকোড করা আছে। ব্যবহারকারীকে তিনবার সঠিক ইনপুট দেওয়ার সুযোগ দেওয়া হবে। তিনবার ভুল করলে, সিস্টেমটি লক হয়ে যাবে।",
+        code: `def login_system():
+    correct_user = "admin"
+    correct_pass = "pass1234"
+    attempts = 0
+
+    print("=== Simple Login System ===")
+    while attempts < 3:
+        username = input("Username: ")
+        password = input("Password: ")
+
+        if username == correct_user and password == correct_pass:
+            print("\\nLogin successful! Welcome, admin.")
+            return # ফাংশন এবং লুপ থেকে বের হয়ে যায়
+
+        else:
+            attempts += 1
+            remaining = 3 - attempts
+            if remaining > 0:
+                print(f"Wrong username or password. You have {remaining} attempts left.\\n")
+            
+    print("Too many attempts. Account locked.")
+
+# main part
+login_system()`
+      },
+      {
+        title: "এই প্রজেক্টে নতুন কী শিখলেন?",
+        description: "১) **`while` লুপ দিয়ে অবস্থা বা স্টেট ম্যানেজ করা:** `attempts` ভেরিয়েবল দিয়ে ট্র্যাক করা হচ্ছে কতবার ভুল ইনপুট দেওয়া হলো। এটি একটি অবস্থার উপর ভিত্তি করে লুপ চালানোর দারুণ উদাহরণ।\n২) **লুপ থেকে শর্তসাপেক্ষে বের হওয়া:** সঠিক ইনপুট দিলে `return` ব্যবহার করে ফাংশন এবং লুপ দুটো থেকেই একসাথে বের হয়ে আসা হচ্ছে। আবার, তিনবার চেষ্টা শেষ হলে লুপটি স্বাভাবিকভাবেই বন্ধ হয়ে যায়।\n৩) **Authentication-এর প্রাথমিক ধারণা:** একটি সিস্টেমে প্রবেশাধিকার নিয়ন্ত্রণের জন্য ইউজারনেম ও পাসওয়ার্ড মেলানোর যে প্রক্রিয়া, তার একটি বেসিক মডেল এটি।"
+      },
+      {
+        title: "আপনার জন্য চ্যালেঞ্জ",
+        description: "১) কোডটি রান করে একবার সঠিক ইনপুট দিয়ে এবং কয়েকবার ভুল ইনপুট দিয়ে দেখুন।\n২) সিস্টেমটি এমনভাবে পরিবর্তন করুন যেন একটির বেশি ইউজার (যেমন: 'admin' এবং 'user') লগইন করতে পারে।",
+        code: `# একাধিক ইউজারের জন্য হিন্ট:\nusers = {\n    "admin": "admin_pass",\n    "user1": "user_pass123"\n}\n\n# ... লুপের ভেতরে ...\nif username in users and users[username] == password:\n    print(f"Welcome, {username}!")\n    return`
+      }
+    ]
   }
 ];
