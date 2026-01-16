@@ -1,5 +1,5 @@
 import type { ComponentType } from "react";
-import { Network, Terminal, Code, Globe, ShieldCheck, Search, Youtube, Lightbulb, Calculator } from "lucide-react";
+import { Network, Terminal, Code, Globe, ShieldCheck, Search, Youtube, Lightbulb, Calculator, Users } from "lucide-react";
 
 export type Resource = {
   label: string;
@@ -206,6 +206,72 @@ calculate_result()`,
         description: "১) এই পুরো কোডটা আপনার কম্পিউটারের IDLE–এ নিজে লিখুন।\n২) কয়েকবার রান করুন – বিভিন্ন নম্বর দিয়ে (একবার fail, একবার pass, একবার A+)।\n৩) তারপর ছোট পরিবর্তন করে দেখুন, যেমন:\n- ৩টার বদলে ৪টা subject (যেমন: ICT) যোগ করুন।\n- Grade scale একটু নিজের মতো চেঞ্জ করুন।\n- শুরুতে নাম ইনপুট নিয়ে শেষে দেখানো:",
         code: `# নাম যোগ করার জন্য হিন্ট:\nname = input("Student er naam: ")
 # পরে output এ:\nprint("Student:", name)`
+      }
+    ]
+  },
+  {
+    id: "step-6",
+    title: "প্রজেক্ট: Advanced Result Calculator",
+    duration: "অনুশীলন",
+    icon: Users,
+    description: "আগের প্রজেক্টের উপর ভিত্তি করে, এবার আমরা এটিকে আরও এক ধাপ এগিয়ে নিয়ে যাবো। একাধিক ছাত্রের রেজাল্ট ইনপুট নেওয়া এবং তাদের জন্য ভিন্ন ভিন্ন মেসেজ দেখানো শিখবো।",
+    tasks: [
+      {
+        title: "Advanced Result Calculator-এর কোড",
+        description: "এই কোডটি লুপ ব্যবহার করে একাধিক ছাত্রের নাম ও নম্বর ইনপুট নেবে এবং ফলাফল দেখাবে। 'yes' ছাড়া অন্য কিছু টাইপ করলে প্রোগ্রামটি বন্ধ হয়ে যাবে।",
+        code: `def get_grade(average):
+    if average >= 80:
+        return "A+"
+    elif average >= 70:
+        return "A"
+    elif average >= 60:
+        return "A-"
+    elif average >= 33:
+        return "Pass"
+    else:
+        return "Fail"
+
+print("=== Advanced Result Calculator ===")
+while True:
+    name = input("Student's Name: ")
+    try:
+        bangla = int(input("Bangla mark: "))
+        english = int(input("English mark: "))
+        math = int(input("Math mark: "))
+    except ValueError:
+        print("Invalid input. Please enter numbers for marks.\\n")
+        continue
+
+    total = bangla + english + math
+    average = total / 3
+    grade = get_grade(average)
+
+    print("\\n--- Result for " + name + " ---")
+    print("Total Marks:", total)
+    print("Average:", round(average, 2))
+    print("Grade:", grade)
+
+    if grade == "Fail":
+        print("Comment: Needs improvement. Don't give up!")
+    else:
+        print("Comment: Congratulations! Excellent work.")
+    
+    print("----------------------------")
+
+    another = input("Calculate for another student? (yes/no): ")
+    if another.lower() != 'yes':
+        break
+
+print("\\nThank you for using the calculator!")`
+      },
+      {
+        title: "এই প্রজেক্টে নতুন কী শিখলেন?",
+        description: "১) **`while` লুপ দিয়ে পুনরাবৃত্তি:** প্রোগ্রামটি এখন `while True` লুপের মাধ্যমে চলছে, যার ফলে আপনি যতজন ছাত্রের জন্য ইচ্ছা, ততবার রেজাল্ট হিসাব করতে পারছেন।\n২) **ব্যবহারকারীর ইনপুট দিয়ে লুপ কন্ট্রোল:** `input()` ব্যবহার করে আমরা ইউজারের কাছ থেকে জানছি যে তিনি প্রোগ্রামটি চালিয়ে যেতে চান কি না। `if another.lower() != 'yes': break` লাইনটি দিয়ে আমরা লুপ থেকে বের হয়ে আসছি।\n৩) **শর্ত অনুযায়ী ভিন্ন বার্তা:** `if/else` ব্যবহার করে আমরা ছাত্র পাশ করেছে নাকি ফেল করেছে, তার উপর ভিত্তি করে ভিন্ন ভিন্ন মেসেজ দেখাচ্ছি।\n৪) **Error Handling:** `try...except` ব্লক দিয়ে আমরা নিশ্চিত করছি যে ব্যবহারকারী নম্বরের জায়গায় ভুল ইনপুট দিলে প্রোগ্রাম ক্র্যাশ করবে না। `continue` ব্যবহার করে আমরা বর্তমান ছাত্রের হিসাব বাদ দিয়ে পরের ছাত্রের জন্য আবার ইনপুট নেওয়া শুরু করছি।"
+      },
+      {
+        title: "আপনার জন্য চ্যালেঞ্জ",
+        description: "আপনি কি প্রোগ্রামটিকে এমনভাবে পরিবর্তন করতে পারেন যাতে সব ছাত্রের রেজাল্ট একটি লিস্ট-এ `append` হয় এবং প্রোগ্রাম শেষে সবার নাম ও গ্রেড একসাথে একটি সারসংক্ষেপ হিসেবে দেখানো যায়?",
+        code: `# Hint for list of results\nall_results = []\n# ... inside loop ...\nstudent_info = {'name': name, 'grade': grade}\nall_results.append(student_info)\n\n# ... after loop ...\nprint("--- Summary ---")\nfor student in all_results:\n    print(f"Name: {student['name']}, Grade: {student['grade']}")`
       }
     ]
   }
