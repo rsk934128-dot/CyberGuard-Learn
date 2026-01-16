@@ -1,5 +1,5 @@
 import type { ComponentType } from "react";
-import { Network, Terminal, Code, Globe, ShieldCheck, Search, Youtube, Lightbulb, Calculator, Users, KeyRound } from "lucide-react";
+import { Network, Terminal, Code, Globe, ShieldCheck, Search, Youtube, Lightbulb, Calculator, Users, KeyRound, FileText } from "lucide-react";
 
 export type Resource = {
   label: string;
@@ -415,6 +415,66 @@ login_system()`
         title: "আপনার জন্য চ্যালেঞ্জ",
         description: "১) কোডটি রান করে একবার সঠিক ইনপুট দিয়ে এবং কয়েকবার ভুল ইনপুট দিয়ে দেখুন।\n২) সিস্টেমটি এমনভাবে পরিবর্তন করুন যেন একটির বেশি ইউজার (যেমন: 'admin' এবং 'user') লগইন করতে পারে।",
         code: `# একাধিক ইউজারের জন্য হিন্ট:\nusers = {\n    "admin": "admin_pass",\n    "user1": "user_pass123"\n}\n\n# ... লুপের ভেতরে ...\nif username in users and users[username] == password:\n    print(f"Welcome, {username}!")\n    return`
+      }
+    ]
+  },
+  {
+    id: "step-10",
+    title: "প্রজেক্ট: ফাইল থেকে লগ ফিল্টার (File I/O)",
+    duration: "অনুশীলন",
+    icon: FileText,
+    description: "আগের লগ ফিল্টার টুলটিকে এখন আমরা আরও এক ধাপ এগিয়ে নিয়ে যাব। হার্ডকোড করা লিস্টের বদলে, এবার আমরা একটি আসল টেক্সট ফাইল (`log.txt`) থেকে ডেটা পড়া এবং সেখান থেকে error খুঁজে বের করা শিখব। এটি ফাইল হ্যান্ডলিং-এর একটি কোর কনসেপ্ট।",
+    tasks: [
+      {
+        title: "ধাপ ১: log.txt ফাইল তৈরি করুন",
+        description: "আপনার পাইথন কোড যেখানে আছে, সেই একই ফোল্ডারে `log.txt` নামে একটি নতুন ফাইল তৈরি করুন এবং নিচের লাইনগুলো সেখানে পেস্ট করুন।",
+        code: `INFO: User 'admin' logged in successfully.
+WARNING: Failed login attempt for user 'guest'.
+ERROR: Database connection failed.
+INFO: System backup completed.
+ERROR: User 'root' not found.
+INFO: Service started on port 8080.
+ERROR: File not found: /var/www/index.html`
+      },
+      {
+        title: "ধাপ ২: ফাইল পড়ার জন্য পাইথন কোড",
+        description: "এই কোডটি `log.txt` ফাইলটি খুলবে, এর প্রতিটি লাইন পড়বে এবং শুধুমাত্র 'ERROR' যুক্ত লাইনগুলো প্রিন্ট করবে।",
+        code: `def filter_logs_from_file(file_path, keyword):
+    try:
+        with open(file_path, 'r') as f:
+            lines = f.readlines()
+        
+        filtered_logs = []
+        for line in lines:
+            if keyword in line:
+                filtered_logs.append(line.strip())
+        
+        return filtered_logs
+    except FileNotFoundError:
+        return ["Error: Log file not found at the specified path."]
+
+
+# main part
+print("=== Log File Analyzer ===")
+error_lines = filter_logs_from_file('log.txt', 'ERROR')
+
+print("\\n--- Found Error Logs ---")
+if error_lines and "Error:" not in error_lines[0]:
+    for line in error_lines:
+        print(line)
+elif error_lines:
+    print(error_lines[0])
+else:
+    print("No lines with 'ERROR' found.")`
+      },
+      {
+        title: "এই প্রজেক্টে নতুন কী শিখলেন?",
+        description: "১) **`with open('log.txt', 'r') as f:`:** এটি ফাইল খোলার একটি নিরাপদ উপায়। কাজ শেষ হলে ফাইলটি স্বয়ংক্রিয়ভাবে বন্ধ হয়ে যায়। 'r' মানে 'read mode'।\n২) **`f.readlines()`:** এই মেথডটি ফাইলের সব লাইন পড়ে একটি লিস্ট হিসেবে রিটার্ন করে।\n৩) **`.strip()`:** ফাইল থেকে লাইন পড়ার সময় শেষে একটি অদৃশ্য নিউলাইন ক্যারেক্টার (`\\n`) থেকে যায়। `.strip()` ব্যবহার করে সেই অপ্রয়োজনীয় স্পেস বা নিউলাইন বাদ দেওয়া হয়।\n৪) **`try...except FileNotFoundError`:** যদি `log.txt` ফাইলটি খুঁজে না পাওয়া যায়, তাহলে প্রোগ্রামটি ক্র্যাশ না করে একটি সুন্দর error মেসেজ দেখাবে। এটি ভালো error handling-এর একটি উদাহরণ।"
+      },
+      {
+        title: "আপনার জন্য চ্যালেঞ্জ",
+        description: "আপনি কি কোডটিকে এমনভাবে পরিবর্তন করতে পারেন যাতে এটি পাওয়া error-গুলো প্রিন্ট না করে `error_logs.txt` নামে একটি নতুন ফাইলে লিখে রাখে?",
+        code: `# Hint for writing to a file:\ndef write_logs_to_file(file_path, logs):\n    with open(file_path, 'w') as f:\n        for log in logs:\n            f.write(log + '\\n')\n\n# ... call this function after filtering ...`
       }
     ]
   }
