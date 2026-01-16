@@ -307,6 +307,8 @@ print("\\nThank you for using the calculator!")`
         return "Weak"
 
 
+# main part
+print("=== Password Strength Checker ===")
 pwd = input("আপনার পাসওয়ার্ডটি লিখুন: ")
 strength = check_password_strength(pwd)
 print("পাসওয়ার্ডের শক্তি:", strength)`
