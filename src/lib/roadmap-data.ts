@@ -323,5 +323,53 @@ print("পাসওয়ার্ডের শক্তি:", strength)`
         code: `# Hint for special characters:\nspecial_chars = "!@#$%^&*()"\nhas_special = False\n# ... inside loop ...\nif char in special_chars:\n    has_special = True`
       }
     ]
+  },
+  {
+    id: "step-8",
+    title: "প্রজেক্ট: Log Filter Tool",
+    duration: "অনুশীলন",
+    icon: Search,
+    description: "সাইবার সিকিউরিটি অ্যানালিস্টদের একটি কোর কাজ হলো লগ ফাইল বিশ্লেষণ করা। এই প্রজেক্টে আমরা শিখব কিভাবে কোড ব্যবহার করে একটি লগ লিস্ট থেকে নির্দিষ্ট প্যাটার্নের (যেমন: 'ERROR') লাইনগুলো খুঁজে বের করতে হয়।",
+    tasks: [
+      {
+        title: "Log Filter Tool-এর কোড",
+        description: "এই কোডটি একটি লগ লিস্ট থেকে শুধুমাত্র 'ERROR' দিয়ে শুরু হওয়া লাইনগুলো ফিল্টার করে দেখাবে। এটি ডেটা থেকে নির্দিষ্ট তথ্য খুঁজে বের করার একটি দারুণ অনুশীলন।",
+        code: `def filter_error_logs(logs):
+    error_logs = []
+    for line in logs:
+        if line.startswith("ERROR"):
+            error_logs.append(line)
+    return error_logs
+
+# কাল্পনিক লগ ডেটা
+log_data = [
+    "INFO: User 'admin' logged in successfully.",
+    "WARNING: Failed login attempt for user 'guest'.",
+    "ERROR: Database connection failed.",
+    "INFO: System backup completed.",
+    "ERROR: User 'root' not found."
+]
+
+# ফাংশন কল করে error log খুঁজে বের করা
+found_errors = filter_error_logs(log_data)
+
+# ফলাফল প্রিন্ট করা
+print("--- Error Logs Found ---")
+if found_errors:
+    for error in found_errors:
+        print(error)
+else:
+    print("No error logs found.")`
+      },
+      {
+        title: "এই প্রজেক্টে নতুন কী শিখলেন?",
+        description: "১) **বাস্তব জগতের সাথে সংযোগ:** সাইবার বিশেষজ্ঞরা ঠিক এভাবেই হাজার হাজার লাইনের লগ থেকে গুরুত্বপূর্ণ তথ্য খুঁজে বের করেন।\n২) **`.startswith()` মেথড:** একটি স্ট্রিং নির্দিষ্ট কোনো শব্দ দিয়ে শুরু হয়েছে কি না, তা পরীক্ষা করার জন্য এটি একটি অত্যন্ত কার্যকরী মেথড।\n৩) **লিস্ট তৈরি ও ডেটা যোগ করা:** একটি খালি লিস্ট (\`error_logs = []\`) তৈরি করে, শর্ত পূরণ হলে \`.append()\` দিয়ে তাতে নতুন আইটেম যোগ করা।\n৪) **শর্তসাপেক্ষে আউটপুট:** \`if found_errors:\` দিয়ে আমরা চেক করছি যে কোনো error পাওয়া গেছে কি না। যদি লিস্টটি খালি না থাকে, তবেই আমরা error গুলো প্রিন্ট করছি, যা একটি ভালো প্রোগ্রামিং অভ্যাস।"
+      },
+      {
+        title: "আপনার জন্য চ্যালেঞ্জ",
+        description: "১) বর্তমান কোডটি রান করে দেখুন।\n২) `filter_error_logs` ফাংশনটিকে এমনভাবে পরিবর্তন করুন যেন এটি শুধু 'ERROR' নয়, বরং আপনি যা বলে দেবেন (যেমন: 'WARNING' বা 'INFO') সেই ধরনের লগ ফিল্টার করতে পারে।\n৩) এমন একটি নতুন ফাংশন তৈরি করুন যা লগ থেকে ইউজারের নাম (যেমন: 'admin', 'guest') বের করে একটি লিস্ট হিসেবে রিটার্ন করে।",
+        code: `# Hint for dynamic filter:\ndef filter_logs_by_type(logs, log_type):\n    # ... your code here\n    if line.startswith(log_type):\n        ...\n\n# Hint for extracting usernames:\n# You might need to use .split() method`
+      }
+    ]
   }
 ];
