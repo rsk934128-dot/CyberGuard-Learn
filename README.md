@@ -1,5 +1,14 @@
 # CyberGuard Learn
 
+![CyberGuard Learn Hero Image](https://images.unsplash.com/photo-1656776890105-3d80eb67af13?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxoYWNrZXIlMjB0ZXJtaW5hbHxlbnwwfHx8fDE3Njg1Mjg3OTh8MA&ixlib=rb-4.1.0&q=80&w=1080)
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js">
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript">
+  <img src="https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white" alt="Tailwind CSS">
+  <img src="https://img.shields.io/badge/Genkit-F27329?style=for-the-badge&logo=google-cloud&logoColor=white" alt="Genkit">
+</p>
+
 Welcome to **CyberGuard Learn**, an interactive web application designed to teach Python programming and fundamental cybersecurity concepts to beginners. This platform provides a structured, project-based learning path in Bengali, supplemented by a powerful AI Personal Tutor to offer personalized guidance.
 
 This project is built with Next.js, TypeScript, Tailwind CSS, and ShadCN UI components.
